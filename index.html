@@ -159,7 +159,17 @@
   .price.hl .price-ico{background:var(--grad);color:#fff}
   .price-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 24px -8px var(--accent-glow)}
   html[data-theme="light"] .price.hl{background:linear-gradient(180deg,rgba(0,117,130,.08),transparent 70%) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box}
-  .price-foot{text-align:center;color:var(--muted-2);font-size:.9rem;margin-top:30px}
+  /* délais et options : deux blocs séparés, sous les formules */
+  .price-terms{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
+  .terms{background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;padding:24px 28px 12px}
+  .terms h4{color:var(--accent);font-size:.86rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .terms dl>div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+  .terms dl>div:first-child{border-top:0}
+  .terms dt{color:var(--text);font-size:1rem;line-height:1.4}
+  .terms dt small{display:block;color:var(--muted);font-size:.9rem}
+  .terms dd{margin:0;color:var(--text);font-size:1.15rem;font-weight:800;white-space:nowrap;text-align:right}
+  .price-foot{text-align:center;color:var(--muted);font-size:.92rem;margin-top:24px}
+  @media (max-width:680px){.price-terms{grid-template-columns:1fr;gap:16px;margin-top:32px}.terms{padding:22px 20px 10px}}
   @media (max-width:900px){.price.hl{order:-1;transform:none}.price.hl:hover{transform:translateY(-4px)}.price-grid{gap:28px}}
   /* QUI JE SUIS */
   .about{display:flex;gap:26px;align-items:center;max-width:820px;margin:clamp(3rem,6vw,4.5rem) auto 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px}
@@ -473,6 +483,7 @@
             <li><b>Jusqu'à 1&nbsp;min : 65&nbsp;€</b><br>Jusqu'à 2&nbsp;min : 110&nbsp;€</li>
             <li>Client régulier (1&nbsp;min max) :<br><b>4 vidéos/mois : 240&nbsp;€<br>8 vidéos/mois : 440&nbsp;€<br>12 vidéos/mois : 600&nbsp;€</b></li>
             <li>Sous-titres animés, son et musique</li>
+            <li>Animations simples incluses (<span style="white-space:nowrap">mots-clés</span>, chiffres, icônes)</li>
             <li>2 révisions incluses</li>
           </ul>
           <a href="#contact" class="btn btn-primary price-cta" data-besoin="Short / Reel">Demander un devis</a>
@@ -484,13 +495,30 @@
           <div class="from"><small>dès</small>120&nbsp;€<em>/ pub</em></div>
           <ul>
             <li>Variante en plus : <b>45&nbsp;€</b> (autre accroche, autre fin)</li>
+            <li>Animations simples incluses (<span style="white-space:nowrap">mots-clés</span>, chiffres, icônes)</li>
             <li>Formats 9:16 et 4:5</li>
             <li>Musique sous licence commerciale</li>
           </ul>
           <a href="#contact" class="btn btn-ghost price-cta" data-besoin="Pub ou variantes de pub">Demander un devis</a>
         </div>
       </div>
-      <p class="price-foot reveal">Livraison sous 72 h après réception des rushes · En 48 h, sur demande : + 30&nbsp;% · Révision en plus : 15&nbsp;€<br>TVA non applicable, art. 293 B du CGI.</p>
+      <div class="price-terms reveal">
+        <div class="terms">
+          <h4>Délais</h4>
+          <dl>
+            <div><dt>Livraison normale<small>après réception des rushes</small></dt><dd>72&nbsp;h</dd></div>
+            <div><dt>Livraison rapide<small>sur demande</small></dt><dd>48&nbsp;h : +&nbsp;30&nbsp;%</dd></div>
+          </dl>
+        </div>
+        <div class="terms">
+          <h4>En option</h4>
+          <dl>
+            <div><dt>Révision en plus<small>au-delà des révisions incluses</small></dt><dd>15&nbsp;€</dd></div>
+            <div><dt>Animation sur mesure<small>logo, schéma, 3D</small></dt><dd>sur devis</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="price-foot reveal">TVA non applicable, art. 293 B du CGI.</p>
     </div>
   </section>
 
