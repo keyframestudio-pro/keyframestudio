@@ -112,13 +112,14 @@ html[data-theme="light"] .soleil{display:block}
 .plan:not(.ouvert):hover .plan-image img{filter:none}
 .plan-clic{position:absolute;inset:0;width:100%;z-index:2}
 .plan-clic:focus-visible{outline-offset:-5px;outline-color:#fff}
-.plan-voir{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:64px 18px 18px;color:#fff;font-weight:560;text-align:left;opacity:0;background:linear-gradient(transparent,rgba(0,0,0,.78));white-space:nowrap}
-.plan-voir svg{width:15px;height:15px;flex:none}
-.plan.ouvert .plan-voir{opacity:1;transition:opacity .3s .45s}
-.plan.lecture .plan-clic{display:none}
-.plan video.entier{z-index:3;opacity:1;object-fit:contain;background:#000}
-.plan-fermer{position:absolute;z-index:4;top:12px;right:12px;min-height:40px;padding:0 14px;background:#000;color:#fff;font-weight:560;border-radius:3px}
-.plan-fermer:focus-visible{outline-color:#fff}
+.plan-voir{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:70px 14px 16px;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.8));white-space:nowrap;overflow:hidden}
+.plan-voir i{flex:none;display:grid;place-items:center;width:min(44px,calc(100% - 10px));aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid #fff;transition:background-color .2s,color .2s}
+.plan-voir svg{width:15px;height:15px}
+.plan-voir b{font-weight:560;opacity:0}
+.plan-voir small{margin-left:9px;font-size:1em;opacity:.8}
+.plan.ouvert .plan-voir b{opacity:1;transition:opacity .3s .45s}
+@media (min-width:1101px){.plan:not(.ouvert) .plan-voir{padding-inline:0;justify-content:center}.plan:not(.ouvert) .plan-voir b{position:absolute}}
+.plan-clic:hover .plan-voir i,.plan-clic:focus-visible .plan-voir i{background:#fff;color:#111}
 
 .cles{position:relative;display:flex;gap:5px;height:40px;margin-top:4px}
 .cles::before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:var(--line-strong)}
@@ -251,6 +252,32 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .pied a:not(.marque){display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
 .pied a:hover{color:var(--ink)}
 
+/* ---------- Le grand lecteur (toujours sombre, comme une salle) ---------- */
+.lecteur{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#fff;background:rgba(8,8,8,.96);overflow:hidden}
+.lecteur::backdrop{background:none}
+.lecteur[open]{display:grid;grid-template:"nom video fermer" 1fr "avant video apres" auto / minmax(0,1fr) auto minmax(0,1fr);gap:0 28px}
+.lecteur video{grid-area:video;align-self:center;height:min(calc(100vh - 48px),1280px);height:min(calc(100svh - 48px),1280px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:4px}
+.lect-nom{grid-area:nom;justify-self:end;text-align:right;line-height:1.35}
+.lect-nom b{display:block;font-stretch:76%;font-weight:620;font-size:1.9rem;line-height:1.1}
+.lect-nom span{color:#b4b4b4}
+.lect-bouton{min-height:48px;padding:0 20px;border:1.5px solid #fff;border-radius:3px;color:#fff;font-weight:560;transition:background-color .15s,color .15s}
+.lect-bouton:hover{background:#fff;color:#111}
+.lecteur :focus-visible{outline-color:#fff}
+.lect-fermer{grid-area:fermer;justify-self:start;align-self:start;background:#fff;color:#111}
+.lect-fermer:hover{background:transparent;color:#fff}
+.lect-avant{grid-area:avant;justify-self:end}
+.lect-apres{grid-area:apres;justify-self:start}
+@media (max-aspect-ratio:1/1){
+  .lecteur{padding:12px}
+  .lecteur[open]{grid-template:"nom fermer" auto "video video" 1fr "avant apres" auto / 1fr 1fr;gap:10px}
+  .lecteur video{justify-self:center;height:auto;width:min(100%,calc((100vh - 150px)*9/16));width:min(100%,calc((100svh - 150px)*9/16))}
+  .lect-nom{justify-self:start;text-align:left;align-self:center}
+  .lect-nom b{font-size:1.35rem}
+  .lect-nom span{font-size:.95rem}
+  .lect-fermer{justify-self:end}
+  .lect-avant,.lect-apres{justify-self:stretch}
+}
+
 /* ---------- Tablette ---------- */
 @media (max-width:1100px){
   .menu-btn{display:grid}
@@ -266,6 +293,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .plans{gap:10px;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut) calc(100vw - var(--l) - var(--gut));scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .plans::-webkit-scrollbar{display:none}
   .plan,.plan.ouvert{flex:0 0 var(--l);scroll-snap-align:start;transition:none}
+  .plan .plan-voir b{opacity:1}
   .cle,.cle.ouvert{flex:1 1 0;transition:none}
 
   .offres{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
@@ -566,6 +594,14 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   </section>
 </main>
 
+<dialog class="lecteur" id="lecteur" aria-labelledby="lect-titre">
+  <p class="lect-nom"><b id="lect-titre"></b><span id="lect-sous"></span></p>
+  <button class="lect-bouton lect-fermer" id="lect-fermer" type="button">Fermer</button>
+  <video id="lect-video" controls playsinline preload="none"></video>
+  <button class="lect-bouton lect-avant" id="lect-avant" type="button">Précédente</button>
+  <button class="lect-bouton lect-apres" id="lect-apres" type="button">Suivante</button>
+</dialog>
+
 <footer class="pied">
   <div class="page">
     <a class="marque" href="#haut"><img src="logo.png" alt="" width="46" height="46" loading="lazy">Keyframe Studio</a>
@@ -603,34 +639,34 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   }
   menu.addEventListener('click', function(){ ouvreMenu(!liens.classList.contains('ouvert')); });
   liens.addEventListener('click', function(e){ if(e.target.closest('a')) ouvreMenu(false); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(liens.classList.contains('ouvert')){ ouvreMenu(false); menu.focus(); } fermeEntier(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(liens.classList.contains('ouvert')){ ouvreMenu(false); menu.focus(); } } });
   matchMedia('(max-width:1100px)').addEventListener('change', function(m){ if(!m.matches) ouvreMenu(false); });
 
   /* ----- La piste ----- */
   var VIDEOS = [
-    ['showreel-keyframe-studio','Showreel','Le meilleur de 100+ vidéos'],
-    ['pub-mc-smart','Pub vidéo','Produit pour commerçants'],
-    ['multi-pub-wali','Variantes de pub','4 accroches, 1 même pub'],
-    ['pub-arthur','Pub appli','En anglais'],
-    ['reel-loic-diagnostic','Reel de conversion','Immobilier, appel à l\'action'],
-    ['clip-interview-temoignage','Clip d\'interview','Témoignage, sous-titres stylés'],
-    ['sagrada-familia','Short voyage','Faceless, en anglais'],
-    ['comprehensible-sans-son','Sans le son','Compréhensible en muet']
+    ['showreel-keyframe-studio','Showreel','Le meilleur de 100+ vidéos','1:00'],
+    ['pub-mc-smart','Pub vidéo','Produit pour commerçants','1:02'],
+    ['multi-pub-wali','Variantes de pub','4 accroches, 1 même pub','0:46'],
+    ['pub-arthur','Pub appli','En anglais','0:44'],
+    ['reel-loic-diagnostic','Reel de conversion','Immobilier, appel à l\'action','0:30'],
+    ['clip-interview-temoignage','Clip d\'interview','Témoignage, sous-titres stylés','0:43'],
+    ['sagrada-familia','Short voyage','Faceless, en anglais','0:56'],
+    ['finance-4-verres','Finance expliquée','Chiffres et objets animés','1:36']
   ];
   var plans = $('#plans'), cles = $('#cles'), avance = $('.avance'), pause = $('#pause');
-  var actif = -1, visible = false, enPause = calme, entier = null;
+  var actif = -1, visible = false, enPause = calme, entier = false;
 
   VIDEOS.forEach(function(v, i){
     var li = document.createElement('li'); li.className = 'plan';
     li.innerHTML = '<div class="plan-image"><img src="assets/img/boucle-' + v[0] + '.jpg" alt="" width="540" height="960"' + (i > 3 ? ' loading="lazy"' : '') + '></div>'
-      + '<button class="plan-clic" type="button"><span class="vh"></span><span class="plan-voir" aria-hidden="true"><svg viewBox="0 0 15 15" fill="currentColor"><path d="M2 1l12 6.5L2 14z"/></svg>Voir la vidéo entière</span></button>';
+      + '<button class="plan-clic" type="button"><span class="vh"></span><span class="plan-voir" aria-hidden="true"><i><svg viewBox="0 0 15 15" fill="currentColor"><path d="M3.4 1.2l10 6.3-10 6.3z"/></svg></i><b>Voir en entier<small>' + v[3] + '</small></b></span></button>';
     $('.vh', li).textContent = v[1] + ', ' + v[2] + '. Voir la vidéo entière';
     plans.appendChild(li);
     var c = document.createElement('button'); c.type = 'button'; c.className = 'cle'; c.tabIndex = -1; c.innerHTML = '<i></i>';
     cles.appendChild(c);
     c.addEventListener('click', function(){ montre(i, true); });
     var clic = $('.plan-clic', li);
-    clic.addEventListener('click', function(){ if(actif === i) ouvreEntier(i); else montre(i, true); });
+    clic.addEventListener('click', function(){ ouvreEntier(i); });
     clic.addEventListener('focus', function(){ if(clic.matches(':focus-visible')) montre(i, true); });
     var attente;
     li.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' && !bande.matches && !entier) attente = setTimeout(function(){ montre(i); }, 140); });
@@ -638,7 +674,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   });
   var lis = $$('.plan', plans), boutons = $$('.cle', cles);
 
-  function boucle(i){ return $('video:not(.entier)', lis[i]); }
+  function boucle(i){ return $('video', lis[i]); }
   function joue(){
     if(actif < 0) return;
     var v = boucle(actif);
@@ -658,7 +694,6 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   }
   function montre(i, glisse){
     if(i === actif){ return; }
-    fermeEntier(true);
     if(actif >= 0){ var a = boucle(actif); if(a){ a.pause(); a.currentTime = 0; } }
     actif = i;
     lis.forEach(function(l, k){ l.classList.toggle('ouvert', k === i); boutons[k].classList.toggle('ouvert', k === i); });
@@ -666,28 +701,28 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     if(bande.matches && glisse) plans.scrollTo({ left: lis[i].offsetLeft - lis[0].offsetLeft, behavior: calme ? 'auto' : 'smooth' });
     joue();
   }
+  /* Le grand lecteur : la vidéo entière, avec le son, par-dessus la page */
+  var lecteur = $('#lecteur'), film = $('#lect-video');
+  function charge(i){
+    montre(i, true);
+    $('#lect-titre').textContent = VIDEOS[i][1]; $('#lect-sous').textContent = VIDEOS[i][2];
+    film.poster = 'assets/img/boucle-' + VIDEOS[i][0] + '.jpg'; film.src = 'assets/video/' + VIDEOS[i][0] + '.mp4';
+    var p = film.play(); if(p) p.catch(function(){});
+  }
   function ouvreEntier(i){
-    fermeEntier(true);
-    entier = document.createElement('video');
-    entier.className = 'entier'; entier.controls = true; entier.playsInline = true;
-    entier.src = 'assets/video/' + VIDEOS[i][0] + '.mp4';
-    entier.setAttribute('aria-label', VIDEOS[i][1] + ', vidéo entière');
-    var f = document.createElement('button'); f.type = 'button'; f.className = 'plan-fermer'; f.textContent = 'Fermer';
-    f.addEventListener('click', function(){ fermeEntier(); $('.plan-clic', lis[i]).focus({preventScroll:true}); });
-    entier.addEventListener('ended', function(){ fermeEntier(); });
-    lis[i].classList.add('lecture'); $('.plan-image', lis[i]).appendChild(entier); lis[i].appendChild(f);
+    entier = true; joue();
     $$('.ecran video').forEach(function(m){ m.muted = true; nommeSon(m); });
-    var b = boucle(i); if(b) b.pause();
-    var p = entier.play(); if(p) p.catch(function(){});
-    f.focus({preventScroll:true});
+    lecteur.showModal(); document.body.classList.add('fige'); charge(i);
   }
-  function fermeEntier(sansReprise){
-    if(!entier) return;
-    var li = entier.closest('.plan');
-    entier.pause(); entier.removeAttribute('src'); entier.load(); entier.remove(); entier = null;
-    li.classList.remove('lecture'); $('.plan-fermer', li).remove();
-    if(!sansReprise) joue();
-  }
+  $('#lect-avant').addEventListener('click', function(){ charge((actif + lis.length - 1) % lis.length); });
+  $('#lect-apres').addEventListener('click', function(){ charge((actif + 1) % lis.length); });
+  $('#lect-fermer').addEventListener('click', function(){ lecteur.close(); });
+  lecteur.addEventListener('click', function(e){ if(e.target === lecteur) lecteur.close(); });
+  lecteur.addEventListener('close', function(){
+    film.pause(); film.removeAttribute('src'); film.load();
+    entier = false; document.body.classList.remove('fige');
+    $('.plan-clic', lis[actif]).focus({ preventScroll:true }); joue();
+  });
   pause.addEventListener('click', function(){ enPause = !enPause; pause.textContent = enPause ? 'Reprendre' : 'Mettre en pause'; joue(); });
   pause.textContent = enPause ? 'Lancer les extraits' : 'Mettre en pause';
 
@@ -705,10 +740,10 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   /* La tête de lecture : elle avance vraiment avec l'extrait */
   function tete(){
     if(visible && actif >= 0){
-      var c = boutons[actif], n = boutons[(actif + 1) % boutons.length], v = entier || boucle(actif);
+      var c = boutons[actif], n = boutons[(actif + 1) % boutons.length], v = boucle(actif);
       var p = v && v.duration ? v.currentTime / v.duration : 0;
       var x0 = c.offsetLeft + c.offsetWidth / 2, x1 = c.offsetLeft + c.offsetWidth;
-      if(actif < boutons.length - 1 && !entier) x1 = n.offsetLeft + n.offsetWidth / 2;
+      if(actif < boutons.length - 1) x1 = n.offsetLeft + n.offsetWidth / 2;
       avance.style.width = (x0 + (x1 - x0) * p) + 'px';
     }
     if(visible) requestAnimationFrame(tete);
@@ -716,7 +751,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   new IntersectionObserver(function(e){
     var avantVisible = visible; visible = e[0].isIntersecting;
     if(visible && !avantVisible) requestAnimationFrame(tete);
-    joue(); if(!visible && entier) entier.pause();
+    joue();
   }, { threshold:.12 }).observe(plans);
   montre(0);
 
@@ -748,7 +783,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     $('.son', ec).addEventListener('click', function(){
       var active = m.muted;
       $$('.ecran video').forEach(function(x){ x.muted = true; nommeSon(x); });
-      m.muted = !active; nommeSon(m); if(active){ fermeEntier(true); var p = m.play(); if(p) p.catch(function(){}); }
+      m.muted = !active; nommeSon(m); if(active){ var p = m.play(); if(p) p.catch(function(){}); }
     });
   });
 
