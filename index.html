@@ -204,12 +204,19 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .saut-nom{font-weight:560;line-height:1.3;min-height:1.3em}
 
 /* ---------- Avis ---------- */
-.avis-liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,2.6vw,44px);margin-top:clamp(26px,3vw,44px)}
-.avis-liste blockquote{quotes:none;display:flex;flex-direction:column;padding-top:18px;border-top:3px solid var(--ink)}
-.avis-liste blockquote p{line-height:1.45;text-wrap:pretty}
-.avis-liste footer{order:-1;margin-bottom:12px;line-height:1.3}
-.avis-liste footer b{display:block;font-stretch:80%;font-weight:620;font-size:1.4rem;letter-spacing:-.01em}
+.avis-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.2vw,48px) clamp(32px,4.4vw,72px);margin-top:clamp(26px,3vw,44px)}
+.avis-liste blockquote{quotes:none;display:grid;grid-template:"video nom" auto "video dit" 1fr/168px minmax(0,1fr);column-gap:clamp(20px,2vw,30px)}
+.avis-liste blockquote p{grid-area:dit;line-height:1.5;text-wrap:pretty}
+.avis-liste footer{grid-area:nom;padding-top:14px;margin-bottom:14px;border-top:3px solid var(--ink);line-height:1.3}
+.avis-liste footer b{display:block;font-stretch:80%;font-weight:620;font-size:1.5rem;letter-spacing:-.01em}
 .avis-liste footer span{color:var(--muted)}
+.avis-video{grid-area:video;align-self:start;position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;overflow:hidden;font:inherit;color:#fff;background:#111;border:0;border-radius:6px;cursor:pointer}
+.avis-video img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.avis-video span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:56px 12px 12px;font-weight:560;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.avis-video i{flex:none;display:grid;place-items:center;width:40px;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid #fff}
+.avis-video svg{width:14px;height:14px}
+.avis-video:hover img{transform:scale(1.04)}
+.avis-video:hover i,.avis-video:focus-visible i{background:#fff;color:#111}
 
 /* ---------- Contact ---------- */
 .contact{background:var(--panel)}
@@ -306,7 +313,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .forte .compris{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px}
   .offre .btn{padding-inline:8px}
   .annexe,.annexe.option{grid-template-columns:1fr 1fr}.annexe h3{grid-column:1/-1}
-  .avis-liste{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .avis-liste blockquote{grid-template:"video nom" auto "dit dit" auto/118px minmax(0,1fr);align-content:start;row-gap:16px}
+  .avis-liste footer{margin-bottom:0}
 }
 @media (max-width:860px){
   .motion .page{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -323,11 +331,14 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .tete .btn{padding:0 13px;font-size:.95rem;min-height:44px}
   .tete .btn .long{display:none}
   .tete .btn .court{display:inline}
-  .ouverture{grid-template-columns:minmax(0,1fr);grid-template-areas:"dire" "piste" "preuves";gap:18px;padding-top:6px}
-  .dire{padding-block:10px 0}
+  .ouverture{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "phrase" "piste" "agir" "moi" "preuves";grid-template-rows:none;gap:0;padding-top:16px}
+  .dire{display:contents}
+  .dire h1{grid-area:titre}
+  .dire .actions{grid-area:agir}
+  .dire .moi{grid-area:moi;margin-block:18px 22px}
   h1{font-size:clamp(2.5rem,12.4vw,4rem)}
   h2{font-size:clamp(2rem,9vw,3rem)}
-  .dire .texte{margin-top:14px;max-width:none}
+  .dire .texte{grid-area:phrase;margin-block:12px 16px;max-width:none}
   .actions{margin-top:18px}
   .actions .btn{flex:1 1 auto}
   .legende{min-height:0}
@@ -356,7 +367,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .sauts{gap:3px}
   .avis-liste{display:flex;gap:14px;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .avis-liste::-webkit-scrollbar{display:none}
-  .avis-liste blockquote{flex:0 0 78vw;scroll-snap-align:start}
+  .avis-liste blockquote{flex:0 0 80vw;scroll-snap-align:start}
   .rf-submit{width:100%}
   .pied .devise{flex:0 0 100%;order:-1}
   .pied .marque{flex:0 0 100%;order:-2}
@@ -509,10 +520,10 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   <section class="page partie" id="avis" aria-labelledby="t-avis">
     <h2 id="t-avis">Ce qu'en disent les clients.</h2>
     <div class="avis-liste">
-      <blockquote><p>«&nbsp;Ça fait plusieurs mois qu'on travaille ensemble. Les montages sont propres, les sous-titres précis et les délais toujours respectés. Je peux lui confier mes vidéos sereinement.&nbsp;»</p><footer><b>WALI</b><span>Créateur de contenu finance &amp; investissement</span></footer></blockquote>
-      <blockquote><p>«&nbsp;J'ai fait appel à Mustafa pour une longue vidéo et des réels, il a su s'adapter à ma DA et mettre sa créativité dans chacune des vidéos. Un monteur qui est à l'écoute et vers l'optimisation&nbsp;!&nbsp;»</p><footer><b>Maureen</b><span>Créatrice de contenu</span></footer></blockquote>
-      <blockquote><p>«&nbsp;Nous confions le montage de nos vidéos pour les réseaux sociaux à Keyframe Studio depuis plusieurs mois&nbsp;: rapidité, créativité et strict respect du cahier des charges. La communication est fluide, les délais toujours tenus. Nous recommandons vivement à toute entreprise qui souhaite collaborer avec de vrais professionnels.&nbsp;»</p><footer><b>Pelin</b><span>Most Amazing Places</span></footer></blockquote>
-      <blockquote><p>«&nbsp;Montage propre et rythmé, livré rapidement. Le rendu était exactement ce que je voulais.&nbsp;»</p><footer><b>Evan</b><span>CAO EVAN</span></footer></blockquote>
+      <blockquote><button class="avis-video" type="button" data-video="finance-4-verres" aria-label="Voir la vidéo montée pour WALI, 1:36"><img src="assets/img/boucle-finance-4-verres.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"><i><svg viewBox="0 0 15 15" fill="currentColor"><path d="M3.4 1.2l10 6.3-10 6.3z"/></svg></i>1:36</span></button><footer><b>WALI</b><span>Créateur de contenu finance &amp; investissement</span></footer><p>«&nbsp;Ça fait plusieurs mois qu'on travaille ensemble. Les montages sont propres, les sous-titres précis et les délais toujours respectés. Je peux lui confier mes vidéos sereinement.&nbsp;»</p></blockquote>
+      <blockquote><button class="avis-video" type="button" data-video="reel-maureen" aria-label="Voir la vidéo montée pour Maureen, 0:16"><img src="assets/img/boucle-reel-maureen.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"><i><svg viewBox="0 0 15 15" fill="currentColor"><path d="M3.4 1.2l10 6.3-10 6.3z"/></svg></i>0:16</span></button><footer><b>Maureen</b><span>Créatrice de contenu</span></footer><p>«&nbsp;J'ai fait appel à Mustafa pour une longue vidéo et des réels, il a su s'adapter à ma DA et mettre sa créativité dans chacune des vidéos. Un monteur qui est à l'écoute et vers l'optimisation&nbsp;!&nbsp;»</p></blockquote>
+      <blockquote><button class="avis-video" type="button" data-video="sagrada-familia" aria-label="Voir la vidéo montée pour Most Amazing Places, 0:56"><img src="assets/img/boucle-sagrada-familia.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"><i><svg viewBox="0 0 15 15" fill="currentColor"><path d="M3.4 1.2l10 6.3-10 6.3z"/></svg></i>0:56</span></button><footer><b>Pelin</b><span>Most Amazing Places</span></footer><p>«&nbsp;Nous confions le montage de nos vidéos pour les réseaux sociaux à Keyframe Studio depuis plusieurs mois&nbsp;: rapidité, créativité et strict respect du cahier des charges. La communication est fluide, les délais toujours tenus. Nous recommandons vivement à toute entreprise qui souhaite collaborer avec de vrais professionnels.&nbsp;»</p></blockquote>
+      <blockquote><button class="avis-video" type="button" data-video="reel-evan" aria-label="Voir la vidéo montée pour CAO EVAN, 0:41"><img src="assets/img/boucle-reel-evan.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"><i><svg viewBox="0 0 15 15" fill="currentColor"><path d="M3.4 1.2l10 6.3-10 6.3z"/></svg></i>0:41</span></button><footer><b>Evan</b><span>CAO EVAN</span></footer><p>«&nbsp;Montage propre et rythmé, livré rapidement. Le rendu était exactement ce que je voulais.&nbsp;»</p></blockquote>
     </div>
   </section>
 
@@ -537,47 +548,20 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
               <input id="rf-email" name="Email" type="email" placeholder="toi@exemple.com" required>
             </div>
           </div>
-          <div class="rf-row">
-            <div class="rf-field">
-              <label for="rf-type">Ton besoin</label>
-              <select id="rf-type" name="Besoin" required>
-                <option value="">Choisir</option>
-                <option>Short / Reel</option>
-                <option>Clips de mes vidéos longues</option>
-                <option>Pub ou variantes de pub</option>
-                <option>Motion design</option>
-                <option>Autre</option>
-              </select>
-            </div>
-            <div class="rf-field">
-              <label for="rf-freq">Rythme</label>
-              <select id="rf-freq" name="Rythme" required>
-                <option value="">Choisir</option>
-                <option>Une vidéo ponctuelle</option>
-                <option>Plusieurs vidéos par mois</option>
-              </select>
-            </div>
-          </div>
-          <div class="rf-row">
-            <div class="rf-field">
-              <label for="rf-budget">Budget</label>
-              <select id="rf-budget" name="Budget" required>
-                <option value="">Choisir</option>
-                <option>Moins de 100 €</option>
-                <option>100 à 300 €</option>
-                <option>300 à 600 €</option>
-                <option>Plus de 600 €</option>
-                <option>Je ne sais pas encore</option>
-              </select>
-            </div>
-            <div class="rf-field">
-              <label for="rf-link">Lien vers tes rushs <span>(facultatif)</span></label>
-              <input id="rf-link" name="Lien des rushs" type="url" placeholder="Lien Drive ou SwissTransfer">
-            </div>
+          <div class="rf-field">
+            <label for="rf-type">Ton besoin</label>
+            <select id="rf-type" name="Besoin" required>
+              <option value="">Choisir</option>
+              <option>Short / Reel</option>
+              <option>Clips de mes vidéos longues</option>
+              <option>Pub ou variantes de pub</option>
+              <option>Motion design</option>
+              <option>Autre</option>
+            </select>
           </div>
           <div class="rf-field">
-            <label for="rf-brief">Brief express <span>(objectif, ton souhaité, deadline — 2 lignes suffisent)</span></label>
-            <textarea id="rf-brief" name="Brief" rows="3" placeholder="Ex. Reel pour promouvoir mon offre, ton dynamique, deadline souple."></textarea>
+            <label for="rf-brief">Ton projet <span>(2 lignes suffisent, avec le lien de tes rushs si tu l'as)</span></label>
+            <textarea id="rf-brief" name="Projet" rows="3" placeholder="Ex. 4 Reels par mois pour promouvoir mon offre."></textarea>
           </div>
           <button type="submit" class="btn btn-primary rf-submit">Envoyer ma demande
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -653,6 +637,13 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     ['sagrada-familia','Short voyage','Faceless, en anglais','0:56'],
     ['finance-4-verres','Finance expliquée','Chiffres et objets animés','1:36']
   ];
+  /* Les vidéos des avis : client, type de vidéo */
+  var AVIS = [
+    ['finance-4-verres','WALI','Finance expliquée'],
+    ['reel-maureen','Maureen','Extrait d\'un Reel conseil'],
+    ['sagrada-familia','Most Amazing Places','Short voyage, en anglais'],
+    ['reel-evan','CAO EVAN','Reel face caméra']
+  ];
   var plans = $('#plans'), cles = $('#cles'), avance = $('.avance'), pause = $('#pause');
   var actif = -1, visible = false, enPause = calme, entier = false;
 
@@ -703,25 +694,34 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   }
   /* Le grand lecteur : la vidéo entière, avec le son, par-dessus la page */
   var lecteur = $('#lecteur'), film = $('#lect-video');
+  var serie = VIDEOS, rang = 0;
   function charge(i){
-    montre(i, true);
-    $('#lect-titre').textContent = VIDEOS[i][1]; $('#lect-sous').textContent = VIDEOS[i][2];
-    film.poster = 'assets/img/boucle-' + VIDEOS[i][0] + '.jpg'; film.src = 'assets/video/' + VIDEOS[i][0] + '.mp4';
+    rang = (i + serie.length) % serie.length;
+    var v = serie[rang];
+    if(serie === VIDEOS) montre(rang, true);
+    $('#lect-titre').textContent = v[1]; $('#lect-sous').textContent = v[2];
+    film.poster = 'assets/img/boucle-' + v[0] + '.jpg'; film.src = 'assets/video/' + v[0] + '.mp4';
     var p = film.play(); if(p) p.catch(function(){});
   }
-  function ouvreEntier(i){
-    entier = true; joue();
+  var ouvreur = null;
+  function ouvreEntier(i, depuis){
+    ouvreur = depuis || null; serie = depuis ? AVIS : VIDEOS; entier = true; joue();
     $$('.ecran video').forEach(function(m){ m.muted = true; nommeSon(m); });
     lecteur.showModal(); document.body.classList.add('fige'); charge(i);
   }
-  $('#lect-avant').addEventListener('click', function(){ charge((actif + lis.length - 1) % lis.length); });
-  $('#lect-apres').addEventListener('click', function(){ charge((actif + 1) % lis.length); });
+  $$('.avis-video').forEach(function(b){
+    var i = AVIS.findIndex(function(v){ return v[0] === b.getAttribute('data-video'); });
+    if(i < 0){ b.remove(); return; }
+    b.addEventListener('click', function(){ ouvreEntier(i, b); });
+  });
+  $('#lect-avant').addEventListener('click', function(){ charge(rang - 1); });
+  $('#lect-apres').addEventListener('click', function(){ charge(rang + 1); });
   $('#lect-fermer').addEventListener('click', function(){ lecteur.close(); });
   lecteur.addEventListener('click', function(e){ if(e.target === lecteur) lecteur.close(); });
   lecteur.addEventListener('close', function(){
     film.pause(); film.removeAttribute('src'); film.load();
     entier = false; document.body.classList.remove('fige');
-    $('.plan-clic', lis[actif]).focus({ preventScroll:true }); joue();
+    (ouvreur || $('.plan-clic', lis[actif])).focus({ preventScroll:true }); joue();
   });
   pause.addEventListener('click', function(){ enPause = !enPause; pause.textContent = enPause ? 'Reprendre' : 'Mettre en pause'; joue(); });
   pause.textContent = enPause ? 'Lancer les extraits' : 'Mettre en pause';
@@ -829,7 +829,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
         } else { throw new Error(); }
       }).catch(function(){
         rfStatus.className = 'rf-status err';
-        rfStatus.textContent = "L'envoi a échoué — utilise le bouton « Par email » juste en dessous.";
+        rfStatus.textContent = "L'envoi a échoué. Écris-moi à contact@keyframestudio.fr.";
       }).finally(function(){ rfBtn.removeAttribute('disabled'); });
     });
   }
