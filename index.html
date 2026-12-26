@@ -99,7 +99,7 @@ html[data-theme="light"] .soleil{display:block}
 .mot{margin-top:22px;quotes:none;line-height:1.42}
 .mot footer{display:inline;margin:0;color:var(--muted)}
 
-/* ---------- La piste : huit plans, un seul ouvert ---------- */
+/* ---------- La piste : neuf plans, un seul ouvert ---------- */
 .piste{--h:clamp(400px,min(100svh - 236px,52vw),780px);grid-area:piste;min-width:0}
 .plans{display:flex;gap:5px;height:var(--h);list-style:none}
 .plan{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#000;transition:flex-basis .7s cubic-bezier(.7,0,.15,1),flex-grow .7s cubic-bezier(.7,0,.15,1)}
@@ -267,6 +267,10 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .lect-nom{grid-area:nom;justify-self:end;text-align:right;line-height:1.35}
 .lect-nom b{display:block;font-stretch:76%;font-weight:620;font-size:1.9rem;line-height:1.1}
 .lect-nom span{color:#b4b4b4}
+.lect-credits{grid-area:3/1/4/-1;justify-self:center;max-width:105ch;margin-top:10px;text-align:center;color:#b4b4b4;font-size:.72rem;line-height:1.45;overflow-wrap:anywhere}
+.lecteur[open]:has(.lect-credits:not(:empty)) video{height:calc(100vh - 118px);height:calc(100svh - 118px)}
+.lect-credits a{color:inherit}
+.lect-credits:empty{display:none}
 .lect-bouton{min-height:48px;padding:0 20px;border:1.5px solid #fff;border-radius:3px;color:#fff;font-weight:560;transition:background-color .15s,color .15s}
 .lect-bouton:hover{background:#fff;color:#111}
 .lecteur :focus-visible{outline-color:#fff}
@@ -281,6 +285,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .lect-nom{justify-self:start;text-align:left;align-self:center}
   .lect-nom b{font-size:1.35rem}
   .lect-nom span{font-size:.95rem}
+  .lect-credits{grid-area:4/1/5/-1;margin:0;font-size:.6rem;line-height:1.35}
+  .lecteur[open]:has(.lect-credits:not(:empty)) video{height:auto;width:min(100%,calc((100svh - 276px)*9/16))}
   .lect-fermer{justify-self:end}
   .lect-avant,.lect-apres{justify-self:stretch}
 }
@@ -584,6 +590,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   <video id="lect-video" controls playsinline preload="none"></video>
   <button class="lect-bouton lect-avant" id="lect-avant" type="button">Précédente</button>
   <button class="lect-bouton lect-apres" id="lect-apres" type="button">Suivante</button>
+<p class="lect-credits" id="lect-credits"></p>
 </dialog>
 
 <footer class="pied">
@@ -629,6 +636,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   /* ----- La piste ----- */
   var VIDEOS = [
     ['reel-rezkia-papier','Reel animé','Coaching, décors en papier découpé','0:46'],
+    ['lamborghini-mini-documentaire','Mini-documentaire','Histoire vraie, sans aucun rush client','1:04'],
     ['pub-cafe-six-douze','Pub vidéo','Café, marque fictive','0:21'],
     ['multi-pub-wali','Variantes de pub','4 accroches, 1 même pub','0:46'],
     ['pub-arthur','Pub appli','En anglais','0:44'],
@@ -637,6 +645,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     ['sagrada-familia','Short voyage','Faceless, en anglais','0:56'],
     ['finance-4-verres','Finance expliquée','Chiffres et objets animés','1:36']
   ];
+  /* Crédits affichés dans le grand lecteur */
+  var CREDITS = {'lamborghini-mini-documentaire': 'Crédits : Ferrari 250 GTE, Writegeist (<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>) · Miura P400, Calreyn88 (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>) · son du V12 Espada, NICKATION (<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>) · film de 1960 : Filmed by Anton Bakels Zandvoort on 16mm / 16mm Filmdigitizing: www.cinepro.nl · portrait : Automobili Lamborghini S.p.A. · images modifiées et en partie animées par IA · archives du domaine public (Wikimedia Commons) · vidéo Huracán : Mirlind Krasniqi (Pexels) · sons : Pixabay, Freesound (GeorgeHopkins, cheesepuff), Joseph SARDIN, LaSonotheque.org. Vidéo indépendante, sans lien avec Lamborghini ni Ferrari.'};
   /* Les vidéos des avis : client, type de vidéo */
   var AVIS = [
     ['dossier-comptables','WALI','Finance expliquée'],
@@ -700,6 +710,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     var v = serie[rang];
     if(serie === VIDEOS) montre(rang, true);
     $('#lect-titre').textContent = v[1]; $('#lect-sous').textContent = v[2];
+    $('#lect-credits').innerHTML = CREDITS[v[0]] || '';
     film.poster = 'assets/img/boucle-' + v[0] + '.jpg'; film.src = 'assets/video/' + v[0] + '.mp4';
     var p = film.play(); if(p) p.catch(function(){});
   }
