@@ -178,8 +178,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .annexe.option{grid-template-columns:auto auto minmax(0,1fr)}
 
 /* ---------- Motion design ---------- */
-.motion .page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.1fr) minmax(0,3.1fr);gap:clamp(20px,2.4vw,40px);align-items:center}
-.motion-dit{padding-right:clamp(0px,3vw,56px)}
+.motion .page{display:grid;grid-template-columns:minmax(0,4.3fr) repeat(3,minmax(0,2.75fr));gap:clamp(16px,1.9vw,32px);align-items:center}
+.motion-dit{padding-right:clamp(0px,1vw,20px)}
 /* La coupure est fixe : le mot s'étire, la ligne du dessous ne bouge jamais */
 .motion h2{white-space:nowrap}
 .motion h2 .dessous{display:block}
@@ -191,6 +191,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .motion .texte{margin-top:20px}
 .motion .btn{margin-top:24px}
 .mention{margin-top:22px;color:var(--muted);line-height:1.4;max-width:44ch}
+.motion-piste{display:contents}
+.ecran{align-self:start}
 .ecran-cadre{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden;border-radius:4px}
 .ecran-cadre video{width:100%;height:100%;object-fit:cover}
 .ecran-cadre .son{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;background:#000;color:#fff;font-weight:560;font-size:.95rem;border-radius:3px}
@@ -202,6 +204,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
 .sauts button::after{width:var(--p,0%);background:var(--cle)}
 .sauts button:hover::before{background:var(--line-strong)}
 .saut-nom{font-weight:560;line-height:1.3;min-height:1.3em}
+.saut-note{color:var(--muted);font-size:.92rem;line-height:1.35;margin-top:4px}
 
 /* ---------- Avis ---------- */
 .avis-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.2vw,48px) clamp(32px,4.4vw,72px);margin-top:clamp(26px,3vw,44px)}
@@ -323,7 +326,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   .avis-liste footer{margin-bottom:0}
 }
 @media (max-width:860px){
-  .motion .page{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .motion .page{grid-template-columns:repeat(3,minmax(0,1fr))}
   .motion-dit{grid-column:1/-1;padding:0}
   .contact .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"appel" "form" "qui"}
 }
@@ -368,7 +371,9 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
   /* Motion et avis se font glisser, comme les vidéos */
   .motion .page{display:flex;gap:12px;flex-wrap:wrap}
   .motion-dit{flex:0 0 100%;margin-bottom:12px}
-  .ecran{flex:1 1 0;min-width:0}
+  .motion-piste{display:flex;gap:14px;flex:0 0 calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .motion-piste::-webkit-scrollbar{display:none}
+  .ecran{flex:0 0 64%;min-width:0;scroll-snap-align:start}
   .ecran-cadre .son{right:6px;bottom:6px;padding:0 10px}
   .sauts{gap:3px}
   .avis-liste{display:flex;gap:14px;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -478,7 +483,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
           <p class="montant"><strong class="mots">Sur devis</strong></p>
           <ul class="lignes"><li><span>Selon la durée et le nombre d'éléments à animer</span></li></ul>
           <a class="btn btn-ghost price-cta" data-besoin="Motion design" href="#contact">Demander un devis</a>
-          <ul class="compris"><li>Vidéo entière ou séquence</li><li>Prix fixé avant de commencer</li></ul>
+          <ul class="compris"><li>Vidéo entière, animée de A à Z</li><li>Prix fixé avant de commencer</li></ul>
         </article>
       </div>
       <div class="annexes">
@@ -492,9 +497,22 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     <div class="page">
       <div class="motion-dit">
         <h2 id="t-motion" aria-label="J'anime aussi ce qui ne se filme pas.">J'<em aria-hidden="true"><span>a</span><span>n</span><span>i</span><span>m</span><span>e</span></em> aussi ce <span class="dessous">qui ne se filme pas.</span></h2>
-        <p class="texte">Motion design&nbsp;: chiffres, schémas, cartes, logos et textes animés. Une vidéo entière, ou une séquence posée dans ton montage.</p>
+        <p class="texte">Motion design&nbsp;: chiffres, schémas, cartes, logos et textes animés. Une vidéo entière, animée de A à Z. Pour une seule animation dans ton montage&nbsp;: dès 40&nbsp;€.</p>
         <a class="btn btn-primary price-cta" data-besoin="Motion design" href="#contact">Parler de mon animation</a>
-        <p class="mention">Démonstrations maison&nbsp;: les noms, les prix et les chiffres sont des exemples.</p>
+      </div>
+      <div class="motion-piste">
+      <div class="ecran ecran-histoire">
+        <div class="ecran-cadre"><video id="m0" data-debut src="assets/video/interrogatoire-post-it.mp4" poster="assets/img/interrogatoire-post-it.jpg" muted loop playsinline preload="none" aria-label="Vidéo animée de A à Z : un inspecteur interroge un objet du quotidien"></video><button class="son" type="button" data-video="m0">Activer le son</button></div>
+        <ul class="sauts" data-video="m0">
+          <li><button type="button" data-t="0" aria-label="L'accusation"></button></li>
+          <li><button type="button" data-t="6" aria-label="Pièce n° 1, sous la loupe"></button></li>
+          <li><button type="button" data-t="23" aria-label="Le chimiste et son livre"></button></li>
+          <li><button type="button" data-t="34" aria-label="La carte des quatre villes"></button></li>
+          <li><button type="button" data-t="42" aria-label="Le calendrier"></button></li>
+          <li><button type="button" data-t="51" aria-label="Le graphique des ventes"></button></li>
+        </ul>
+        <p class="saut-nom">L'accusation</p>
+        <p class="saut-note">Vidéo animée de A à Z, sans aucun rush.</p>
       </div>
       <div class="ecran">
         <div class="ecran-cadre"><video id="m1" src="assets/video/motion-objets-textes.mp4" poster="assets/img/motion-objets-textes.jpg" muted loop playsinline preload="none" aria-label="Démonstration de motion design : objets et textes animés"></video><button class="son" type="button" data-video="m1">Activer le son</button></div>
@@ -507,6 +525,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
           <li><button type="button" data-t="24" aria-label="Phrase et logo"></button></li>
         </ul>
         <p class="saut-nom">Annonce immobilière</p>
+        <p class="saut-note">Exemple maison, chiffres inventés.</p>
       </div>
       <div class="ecran">
         <div class="ecran-cadre"><video id="m2" src="assets/video/motion-chiffres-schemas.mp4" poster="assets/img/motion-chiffres-schemas.jpg" muted loop playsinline preload="none" aria-label="Démonstration de motion design : chiffres et schémas animés"></video><button class="son" type="button" data-video="m2">Activer le son</button></div>
@@ -519,6 +538,8 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
           <li><button type="button" data-t="24" aria-label="Phrase et logo"></button></li>
         </ul>
         <p class="saut-nom">Comparer deux montants</p>
+        <p class="saut-note">Exemple maison, chiffres inventés.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -794,6 +815,7 @@ html[data-theme="light"] .forte{--panel:#ffffff;--bg:#ffffff;--line:#cdcdcd;--li
     $('.son', ec).addEventListener('click', function(){
       var active = m.muted;
       $$('.ecran video').forEach(function(x){ x.muted = true; nommeSon(x); });
+      if(active && m.hasAttribute('data-debut')) m.currentTime = 0;   // une histoire s'écoute depuis le début
       m.muted = !active; nommeSon(m); if(active){ var p = m.play(); if(p) p.catch(function(){}); }
     });
   });
